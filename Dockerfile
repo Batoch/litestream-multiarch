@@ -18,7 +18,12 @@ RUN set -eu; \
     tar -xzf "$f" litestream; install -m 0755 litestream /litestream
 
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
-# ca-certificates-bundle is already part of alpine (S3/HTTPS replicas)
+# ca-certificates-bundle is already part of alpine (S3/HTTPS replicas).
+# sqlite3 and the OpenSSH client (ssh, sftp) are for scripts run in this
+# image next to Litestream: database checks and hashes, reading files that
+# other nodes publish over SFTP.
+RUN apk add --no-cache sqlite openssh-client-default \
+ && sqlite3 --version && command -v ssh sftp
 COPY --from=fetch /litestream /usr/local/bin/litestream
 # Same entrypoint as litestream/litestream: `command: [replicate, ...]` works as is
 ENTRYPOINT ["/usr/local/bin/litestream"]
