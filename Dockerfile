@@ -5,7 +5,7 @@ FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e
 ARG TARGETARCH
 ARG TARGETVARIANT
 # renovate: datasource=github-releases depName=benbjohnson/litestream
-ARG LITESTREAM_VERSION=v0.5.20
+ARG LITESTREAM_VERSION=v0.5.21
 RUN set -eu; \
     case "$TARGETARCH$TARGETVARIANT" in \
       amd64) arch=x86_64 ;; arm64) arch=arm64 ;; armv7) arch=armv7 ;; armv6) arch=armv6 ;; \
