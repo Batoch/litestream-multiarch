@@ -1,7 +1,7 @@
 # Litestream for amd64, arm64 and arm/v7 (32-bit, e.g. Raspberry Pi 2), which
 # the official litestream/litestream image does not provide.
 # Official release binary, verified against the release checksums.txt.
-FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS fetch
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS fetch
 ARG TARGETARCH
 ARG TARGETVARIANT
 # renovate: datasource=github-releases depName=benbjohnson/litestream
@@ -17,7 +17,7 @@ RUN set -eu; \
     grep "  $f\$" checksums.txt | sha256sum -c -; \
     tar -xzf "$f" litestream; install -m 0755 litestream /litestream
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 # ca-certificates-bundle is already part of alpine (S3/HTTPS replicas).
 # sqlite3 and the OpenSSH client (ssh, sftp) are for scripts run in this
 # image next to Litestream: database checks and hashes, reading files that
